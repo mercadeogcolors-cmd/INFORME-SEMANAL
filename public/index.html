@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Comercial Semanal — Grupo Colors Equipos</title>
+<style>
+  :root{
+    --azul-oscuro:#0B2545;
+    --azul-principal:#2A4C9B;
+    --azul-electrico:#2F6FED;
+    --azul-claro:#4FA8DE;
+    --azul-fondo:#F4F7FC;
+    --texto-primario:#0B2545;
+    --texto-secundario:#4A5A78;
+    --texto-muted:#8592AC;
+    --borde:#E1E8F5;
+    --blanco:#FFFFFF;
+    --verde-status:#16A34A;
+    --ambar-status:#D97706;
+    --sombra: 0 4px 20px rgba(11,37,69,0.08);
+    --sombra-hover: 0 14px 32px rgba(11,37,69,0.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+    background:
+      radial-gradient(circle at 8% 0%, rgba(47,111,237,0.06), transparent 40%),
+      radial-gradient(circle at 100% 15%, rgba(79,168,222,0.08), transparent 35%),
+      var(--azul-fondo);
+    color:var(--texto-primario);
+    line-height:1.5;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:32px 24px 80px;}
+
+  @keyframes floatUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .anim{animation:floatUp .55s cubic-bezier(.22,.61,.36,1) both;}
+
+  header{
+    background:linear-gradient(135deg,var(--azul-oscuro) 0%,var(--azul-principal) 55%,var(--azul-electrico) 100%);
+    border-radius:20px;
+    padding:36px 40px;
+    color:var(--blanco);
+    box-shadow:0 18px 40px rgba(11,37,69,0.28);
+    position:relative;
+    overflow:hidden;
+    margin-bottom:28px;
+  }
+  header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.10) 1px, transparent 1.4px);
+    background-size:22px 22px;
+    opacity:.35;
+  }
+  header::after{
+    content:"";
+    position:absolute; right:-80px; top:-90px;
+    width:320px; height:320px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,0.16), transparent 70%);
+  }
+  .glow-blob{
+    position:absolute; left:30%; bottom:-120px; width:280px; height:280px; border-radius:50%;
+    background:radial-gradient(circle, rgba(79,168,222,0.35), transparent 70%);
+    filter:blur(6px);
+  }
+  .eyebrow{
+    font-size:11.5px; letter-spacing:2px; text-transform:uppercase;
+    color:rgba(255,255,255,0.78); font-weight:700; margin-bottom:8px;
+    position:relative; z-index:2; display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:#7FE0A8; box-shadow:0 0 8px #7FE0A8;}
+  h1{margin:0 0 8px; font-size:28px; font-weight:800; position:relative; z-index:2; letter-spacing:-0.3px;}
+  .subtitle{font-size:14px; color:rgba(255,255,255,0.86); max-width:660px; position:relative; z-index:2;}
+
+  .kpi-row{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:-30px 0 28px;
+    position:relative; z-index:2;
+  }
+  .kpi{
+    background:var(--blanco); border-radius:14px; padding:18px 20px;
+    box-shadow:var(--sombra); border:1px solid var(--borde);
+    transition:transform .2s ease, box-shadow .2s ease;
+    display:flex; align-items:center; gap:14px;
+  }
+  .kpi:hover{transform:translateY(-3px); box-shadow:var(--sombra-hover);}
+  .kpi .kpi-body{flex:1; min-width:0;}
+  .kpi .label{font-size:11px; text-transform:uppercase; letter-spacing:0.6px; color:var(--texto-muted); font-weight:700; margin-bottom:5px;}
+  .kpi .value{font-size:23px; font-weight:800; color:var(--texto-primario); letter-spacing:-0.3px;}
+  .kpi .value.small{font-size:18px;}
+  .kpi .delta{font-size:11.5px; margin-top:4px; font-weight:600;}
+  .delta.good{color:var(--verde-status);}
+  .delta.warn{color:var(--ambar-status);}
+  .delta.muted{color:var(--texto-muted); font-weight:500;}
+  .kpi-icon{
+    width:38px; height:38px; border-radius:10px; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center; font-size:17px;
+    background:linear-gradient(135deg, var(--azul-fondo), #E7EEFB);
+  }
+  .ring{flex:0 0 auto;}
+
+  section.card{
+    background:var(--blanco); border-radius:16px; padding:26px 28px;
+    box-shadow:var(--sombra); border:1px solid var(--borde); margin-bottom:22px;
+    transition:box-shadow .25s ease;
+  }
+  section.card:hover{box-shadow:var(--sombra-hover);}
+  .card-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; flex-wrap:wrap; gap:8px;}
+  .card-head h2{font-size:17px; margin:0 0 4px; color:var(--texto-primario); display:flex; align-items:center; gap:8px;}
+  .card-head p{margin:0; font-size:13px; color:var(--texto-secundario); max-width:600px;}
+  .tag{
+    font-size:11px; font-weight:700; padding:5px 12px; border-radius:20px;
+    background:linear-gradient(135deg,var(--azul-fondo),#E7EEFB); color:var(--azul-principal); white-space:nowrap;
+    border:1px solid #DCE6F7;
+  }
+
+  /* Bar chart (horizontal) */
+  .barchart{display:flex; flex-direction:column; gap:12px;}
+  .bar-row{display:grid; grid-template-columns:150px 1fr 60px; align-items:center; gap:10px;}
+  .bar-name{font-size:13px; font-weight:600; color:var(--texto-primario); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .bar-track{background:var(--azul-fondo); border-radius:5px; height:20px; position:relative;}
+  .bar-fill{
+    height:100%; border-radius:5px; display:flex; align-items:center; justify-content:flex-end;
+    padding-right:8px; cursor:pointer; transition:filter .15s ease, width 1s cubic-bezier(.22,.61,.36,1);
+    position:relative; overflow:visible; width:0;
+  }
+  .bar-fill:hover{filter:brightness(1.08);}
+  .bar-fill span{font-size:11px; color:var(--blanco); font-weight:700; white-space:nowrap;}
+  .bar-fill span.outside{
+    color:var(--texto-primario); position:absolute; left:100%; margin-left:8px; padding-right:0;
+  }
+  .bar-value{font-size:13px; font-weight:700; text-align:right; color:var(--texto-primario);}
+
+  .legend{display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; font-size:12px; color:var(--texto-secundario);}
+  .legend-item{display:flex; align-items:center; gap:6px;}
+  .swatch{width:10px; height:10px; border-radius:3px; display:inline-block;}
+
+  table{width:100%; border-collapse:collapse; font-size:13px; margin-top:6px;}
+  thead th{
+    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.4px;
+    color:var(--texto-muted); font-weight:700; padding:8px 10px; border-bottom:2px solid var(--borde);
+  }
+  tbody td{padding:9px 10px; border-bottom:1px solid var(--borde); color:var(--texto-primario);}
+  tbody tr{transition:background .12s ease;}
+  tbody tr:hover{background:var(--azul-fondo);}
+  td.num, th.num{text-align:right; font-variant-numeric:tabular-nums;}
+  .pill{
+    display:inline-block; padding:2px 9px; border-radius:20px; font-size:11.5px; font-weight:700;
+  }
+  .pill.good{background:#E6F7ED; color:var(--verde-status);}
+  .pill.warn{background:#FDF1DF; color:var(--ambar-status);}
+  .pill.mid{background:#EAF0FB; color:var(--azul-principal);}
+
+  .actions{display:flex; flex-direction:column; gap:10px;}
+  .action{
+    display:flex; gap:12px; align-items:flex-start; padding:13px 15px;
+    background:var(--azul-fondo); border-radius:11px; border-left:3px solid var(--azul-electrico);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .action:hover{transform:translateX(2px); background:#ECF2FC;}
+  .action .icon{font-size:16px; margin-top:1px;}
+  .action p{margin:0; font-size:13.5px; color:var(--texto-primario);}
+  .action strong{color:var(--azul-oscuro);}
+
+  /* Donut charts */
+  .donut-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .donut-card{
+    background:var(--azul-fondo); border-radius:14px; padding:20px 18px 18px;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    border:1px solid var(--borde); transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .donut-card:hover{transform:translateY(-4px); box-shadow:0 12px 24px rgba(11,37,69,0.10);}
+  .donut-card h3{font-size:14px; margin:2px 0 0; color:var(--texto-primario);}
+  .donut-card .medio-total{font-size:12px; color:var(--texto-muted); margin-bottom:10px;}
+  .donut-wrap{position:relative; width:172px; height:172px;}
+  .donut-wrap svg{width:100%; height:100%; transform:rotate(-90deg);}
+  .donut-seg{
+    cursor:pointer; transition:opacity .15s ease, stroke-width .15s ease;
+    stroke-linecap:butt;
+  }
+  .donut-seg:hover, .donut-seg.active{opacity:1; stroke-width:29;}
+  .donut-wrap.hovering .donut-seg:not(.active){opacity:.32;}
+  .donut-center{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:0 14px; transition:opacity .1s ease;
+  }
+  .donut-center .val{font-size:18px; font-weight:800; color:var(--texto-primario); line-height:1.15;}
+  .donut-center .sub{font-size:10.5px; color:var(--texto-muted); margin-top:3px; max-width:110px; line-height:1.25;}
+  .donut-center .sub.exec-name{color:var(--texto-primario); font-weight:700; font-size:11px;}
+  .donut-legend{width:100%; margin-top:14px; display:flex; flex-direction:column; gap:7px; text-align:left;}
+  .donut-legend-item{
+    display:flex; align-items:center; gap:8px; font-size:12px; color:var(--texto-secundario);
+    padding:5px 7px; border-radius:7px; transition:background .12s ease, transform .12s ease; cursor:pointer;
+  }
+  .donut-legend-item:hover, .donut-legend-item.active{background:#fff; transform:translateX(2px); box-shadow:0 2px 8px rgba(11,37,69,0.08);}
+  .donut-legend-item .swatch{width:9px; height:9px; border-radius:3px; flex:0 0 auto;}
+  .donut-legend-item .name{flex:1; font-weight:600; color:var(--texto-primario); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .donut-legend-item .pct{font-weight:600; font-size:11px; color:var(--texto-muted); min-width:34px; text-align:right;}
+  .donut-legend-item .valor{font-weight:800; color:var(--texto-primario); min-width:64px; text-align:right; font-variant-numeric:tabular-nums;}
+
+  footer{
+    margin-top:8px; padding:18px 22px; background:#FFF8EC; border:1px solid #F3D9A0;
+    border-radius:14px; font-size:12.5px; color:#7A5B12; line-height:1.6;
+  }
+  footer strong{color:#5C4308;}
+  footer ul{margin:6px 0 0; padding-left:18px;}
+
+  .tooltip{
+    position:fixed; background:var(--azul-oscuro); color:#fff; font-size:12px;
+    padding:7px 11px; border-radius:7px; pointer-events:none; opacity:0; transition:opacity .12s;
+    z-index:50; white-space:nowrap; box-shadow:0 6px 16px rgba(0,0,0,0.25);
+  }
+
+  @media (max-width:820px){
+    .donut-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:720px){
+    .kpi-row{grid-template-columns:repeat(2,1fr);}
+    .bar-row{grid-template-columns:100px 1fr 50px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="anim">
+    <div class="glow-blob"></div>
+    <div class="eyebrow"><span class="dot"></span>Informe Comercial · Uso interno equipo comercial</div>
+    <h1>Grupo Colors Equipos — Corte de Julio 2026</h1>
+    <div class="subtitle">Conversión de leads a cotización por ejecutivo, y ventas por canal de marketing. Leads: 1–23 jul · Ventas: 1–22 jul (última fecha con datos cargados). Julio va corrido, no es mes cerrado.</div>
+  </header>
+
+  <div class="kpi-row anim" style="animation-delay:.05s">
+    <div class="kpi">
+      <div class="kpi-icon">👤</div>
+      <div class="kpi-body">
+        <div class="label">Leads del mes (a la fecha)</div>
+        <div class="value">23</div>
+        <div class="delta muted">Página Web 20 · Instagram 3</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="ring" id="conv-ring"></div>
+      <div class="kpi-body">
+        <div class="label">Conversión a cotización</div>
+        <div class="value">78.3%</div>
+        <div class="delta good">18 de 23 leads cotizados</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-icon">💰</div>
+      <div class="kpi-body">
+        <div class="label">Ventas de marketing (jul.)</div>
+        <div class="value small">$184.451.072</div>
+        <div class="delta muted">54 ventas registradas</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-icon">🎯</div>
+      <div class="kpi-body">
+        <div class="label">Ticket promedio</div>
+        <div class="value small">$3.415.761</div>
+        <div class="delta muted">por venta de marketing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONVERSION POR EJECUTIVO -->
+  <section class="card anim" style="animation-delay:.1s">
+    <div class="card-head">
+      <div>
+        <h2>Conversión de LEADS a COTIZACIÓN por ejecutivo</h2>
+        <p>Prospectos de julio asignados en la hoja maestra, por propietario del lead. Un lead pasa a COTIZACIÓN cuando el ejecutivo envía la cotización formal o el cliente responde — los que siguen en LEADS simplemente están en ese punto del proceso, no están estancados.</p>
+      </div>
+      <span class="tag">18 / 23 cotizados</span>
+    </div>
+
+    <div class="barchart" id="chart-conversion"></div>
+
+    <table style="margin-top:22px;">
+      <thead>
+        <tr>
+          <th>Ejecutivo</th>
+          <th class="num">Leads asignados</th>
+          <th class="num">En estado LEADS</th>
+          <th class="num">Cotizados</th>
+          <th class="num">% Conversión</th>
+        </tr>
+      </thead>
+      <tbody id="table-conversion"></tbody>
+    </table>
+  </section>
+
+  <!-- ACCIONES conversion -->
+  <section class="card anim" style="animation-delay:.15s">
+    <div class="card-head">
+      <div>
+        <h2>Notas de la semana</h2>
+        <p>Observaciones operativas a partir del corte de julio.</p>
+      </div>
+    </div>
+    <div class="actions" id="actions-list"></div>
+  </section>
+
+  <!-- VENTAS POR MEDIO -->
+  <section class="card anim" style="animation-delay:.2s">
+    <div class="card-head">
+      <div>
+        <h2>Ventas por medios de marketing</h2>
+        <p>Valor total vendido en julio (a la fecha) atribuido a cada canal de Marketing — Franja, WhatsApp y Página Web.</p>
+      </div>
+      <span class="tag">$184.451.072 total</span>
+    </div>
+
+    <div class="barchart" id="chart-medio"></div>
+
+    <table style="margin-top:22px;">
+      <thead>
+        <tr>
+          <th>Medio</th>
+          <th class="num"># Ventas</th>
+          <th class="num">Valor total</th>
+          <th class="num">% del total</th>
+        </tr>
+      </thead>
+      <tbody id="table-medio"></tbody>
+    </table>
+  </section>
+
+  <!-- VENTAS POR MEDIO Y EJECUTIVO -->
+  <section class="card anim" style="animation-delay:.25s">
+    <div class="card-head">
+      <div>
+        <h2>Ventas por medio y por ejecutivo</h2>
+        <p>Mismo total de ventas de marketing, desglosado por quién cerró cada venta dentro de cada canal.</p>
+      </div>
+    </div>
+
+    <div class="donut-grid" id="donut-grid"></div>
+
+    <details style="margin-top:20px;">
+      <summary style="cursor:pointer; font-size:12.5px; color:var(--azul-principal); font-weight:700;">Ver tabla completa</summary>
+      <table style="margin-top:14px;">
+        <thead>
+          <tr>
+            <th>Medio</th>
+            <th>Ejecutivo</th>
+            <th class="num"># Ventas</th>
+            <th class="num">Valor</th>
+            <th class="num">% dentro del medio</th>
+          </tr>
+        </thead>
+        <tbody id="table-medio-exec"></tbody>
+      </table>
+    </details>
+  </section>
+
+  <footer class="anim" style="animation-delay:.3s">
+    <strong>Notas de la fuente de datos</strong>
+    <ul>
+      <li>Ventas de marketing tomadas de la pestaña <strong>VENTAS</strong> de Dashboard Medios (histórico de ventas atribuidas a Marketing). La pestaña <strong>VENTAS EJECUTIVOS</strong> (ventas totales, todos los medios) todavía no tiene datos de julio, así que este corte no incluye el % de participación de Marketing sobre el total de ventas — solo el desglose dentro de los medios de Marketing, que es lo que se pidió esta vez.</li>
+      <li>Leads y conversión de la pestaña <strong>DATA</strong>, columna "Propietario del prospecto" como ejecutivo asignado.</li>
+      <li>Julio es un corte parcial: leads hasta el 23/jul, ventas hasta el 22/jul (últimas fechas cargadas en cada pestaña al momento de este informe).</li>
+      <li>Las ventas de WhatsApp incluyen partidas de "Servicio Técnico" (repuestos/soporte), no solo cotizaciones comerciales — se muestran tal como están registradas en la hoja.</li>
+    </ul>
+  </footer>
+
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const COLOR_MEDIO = {
+  'FRANJA': '#2A4C9B',
+  'WHATSAPP': '#2F6FED',
+  'PAGINA WEB': '#4FA8DE'
+};
+const LABEL_MEDIO = {
+  'FRANJA': 'Franja',
+  'WHATSAPP': 'WhatsApp',
+  'PAGINA WEB': 'Página Web'
+};
+// Sequential shade ramps per medio, for the exec breakdown inside each donut
+const RAMP_MEDIO = {
+  'FRANJA':      ['#16264D','#22397A','#2A4C9B','#3E63B8','#6E8CCF'],
+  'WHATSAPP':    ['#2F6FED'],
+  'PAGINA WEB':  ['#2E7CB0','#4FA8DE','#8FC8EC']
+};
+
+const conversion = [
+  {ejecutivo:'Alejandra Mendez', total:9, enLeads:0, cotizados:9},
+  {ejecutivo:'Alejandra Mejia', total:7, enLeads:3, cotizados:4},
+  {ejecutivo:'Luisa Molina', total:2, enLeads:0, cotizados:2},
+  {ejecutivo:'Andres Garcia', total:2, enLeads:0, cotizados:2},
+  {ejecutivo:'Jose Ospina', total:2, enLeads:2, cotizados:0},
+  {ejecutivo:'Daniela Marin', total:1, enLeads:0, cotizados:1},
+];
+
+const ventasMedio = [
+  {medio:'FRANJA', ventas:33, valor:170232936},
+  {medio:'WHATSAPP', ventas:15, valor:11030362},
+  {medio:'PAGINA WEB', ventas:6, valor:3187774},
+];
+const totalVentas = ventasMedio.reduce((a,b)=>a+b.valor,0);
+
+const ventasMedioExec = [
+  {medio:'FRANJA', ejecutivo:'Cristian Camelo', ventas:4, valor:100840337},
+  {medio:'FRANJA', ejecutivo:'Alejandra Mendez', ventas:8, valor:26272269},
+  {medio:'FRANJA', ejecutivo:'Alejandra Mejia', ventas:11, valor:21407272},
+  {medio:'FRANJA', ejecutivo:'Jose Ospina', ventas:8, valor:11346705},
+  {medio:'FRANJA', ejecutivo:'Andres Garcia', ventas:2, valor:10366353},
+  {medio:'PAGINA WEB', ejecutivo:'Luisa F Molina', ventas:1, valor:1445378},
+  {medio:'PAGINA WEB', ejecutivo:'Alejandra Mejia', ventas:2, valor:1241730},
+  {medio:'PAGINA WEB', ejecutivo:'Alejandra Mendez', ventas:3, valor:500666},
+  {medio:'WHATSAPP', ejecutivo:'Servicio Técnico', ventas:15, valor:11030362},
+];
+
+function fmtCOP(n){ return '$' + Math.round(n).toLocaleString('es-CO'); }
+function fmtCOPCompact(n){
+  if (n >= 1000000) return '$' + (n/1000000).toFixed(1).replace(/\.0$/,'') + 'M';
+  if (n >= 1000) return '$' + (n/1000).toFixed(0) + 'k';
+  return '$' + Math.round(n);
+}
+function fmtPct(n){ return n.toFixed(1) + '%'; }
+
+const tooltip = document.getElementById('tooltip');
+function showTip(e, text){
+  tooltip.textContent = text;
+  tooltip.style.left = (e.clientX + 14) + 'px';
+  tooltip.style.top = (e.clientY + 14) + 'px';
+  tooltip.style.opacity = 1;
+}
+function hideTip(){ tooltip.style.opacity = 0; }
+
+// --- KPI ring: conversión ---
+(function(){
+  const pct = 78.3;
+  const r = 20, c = 2*Math.PI*r;
+  const el = document.getElementById('conv-ring');
+  el.innerHTML = `
+    <svg width="46" height="46" viewBox="0 0 46 46" style="transform:rotate(-90deg)">
+      <circle cx="23" cy="23" r="${r}" fill="none" stroke="#EAF0FB" stroke-width="5"/>
+      <circle cx="23" cy="23" r="${r}" fill="none" stroke="#16A34A" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct/100)}"/>
+    </svg>`;
+})();
+
+// --- Chart: conversion por ejecutivo ---
+(function(){
+  const el = document.getElementById('chart-conversion');
+  const maxTotal = Math.max(...conversion.map(c=>c.total));
+  conversion.slice().sort((a,b)=>b.total-a.total).forEach(c=>{
+    const pct = c.total ? (c.cotizados/c.total*100) : 0;
+    const widthPct = (c.total/maxTotal*100);
+    const color = pct >= 50 ? '#2F6FED' : '#4FA8DE';
+    const labelHTML = widthPct < 22
+      ? `<span class="outside">${c.total}</span>`
+      : `<span>${c.total}</span>`;
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="bar-name">${c.ejecutivo}</div>
+      <div class="bar-track">
+        <div class="bar-fill" data-w="${widthPct.toFixed(1)}" style="width:0; background:${color};" data-tip="${c.ejecutivo}: ${c.cotizados} de ${c.total} cotizados (${fmtPct(pct)}) · ${c.enLeads} aún en LEADS">
+          ${labelHTML}
+        </div>
+      </div>
+      <div class="bar-value">${fmtPct(pct)}</div>
+    `;
+    el.appendChild(row);
+  });
+  el.querySelectorAll('.bar-fill').forEach(b=>{
+    b.addEventListener('mousemove', e=>showTip(e, b.dataset.tip));
+    b.addEventListener('mouseleave', hideTip);
+  });
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{
+      el.querySelectorAll('.bar-fill').forEach(b=>{ b.style.width = b.dataset.w + '%'; });
+    }, 60);
+  });
+})();
+
+// table conversion
+(function(){
+  const tbody = document.getElementById('table-conversion');
+  conversion.slice().sort((a,b)=>b.total-a.total).forEach(c=>{
+    const pct = c.total ? (c.cotizados/c.total*100) : 0;
+    const pillClass = pct >= 90 ? 'good' : (pct >= 50 ? 'mid' : 'warn');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${c.ejecutivo}</td>
+      <td class="num">${c.total}</td>
+      <td class="num">${c.enLeads}</td>
+      <td class="num">${c.cotizados}</td>
+      <td class="num"><span class="pill ${pillClass}">${fmtPct(pct)}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+})();
+
+// notas de la semana (sin señalar culpables)
+(function(){
+  const el = document.getElementById('actions-list');
+  const actions = [
+    {icon:'📋', html:'De los 23 leads de julio, <strong>5 siguen en estado LEADS</strong> (3 de Alejandra Mejía, 2 de Jose Ospina) — a la espera de envío de cotización formal o respuesta del cliente, parte normal del ciclo.'},
+    {icon:'📈', html:'<strong>Franja</strong> concentra el 92% de las ventas de marketing de julio ($170.2M) — vale la pena tener presente que ese peso está atado al evento, para no proyectar el mismo ritmo en meses sin Franja.'},
+    {icon:'👥', html:'<strong>Cristian Camelo</strong> lidera ventas de Franja con $100.8M en 4 operaciones (ticket promedio más alto del mes) — equipos de mayor valor; puede ser un enfoque útil para compartir con el resto del equipo.'},
+  ];
+  actions.forEach(a=>{
+    const div = document.createElement('div');
+    div.className = 'action';
+    div.innerHTML = `<span class="icon">${a.icon}</span><p>${a.html}</p>`;
+    el.appendChild(div);
+  });
+})();
+
+// --- Chart: ventas por medio ---
+(function(){
+  const el = document.getElementById('chart-medio');
+  const maxVal = Math.max(...ventasMedio.map(v=>v.valor));
+  ventasMedio.slice().sort((a,b)=>b.valor-a.valor).forEach(v=>{
+    const widthPct = (v.valor/maxVal*100);
+    const pct = (v.valor/totalVentas*100).toFixed(1);
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    const labelHTML = widthPct < 22
+      ? `<span class="outside">${fmtCOP(v.valor)}</span>`
+      : `<span>${fmtCOP(v.valor)}</span>`;
+    row.innerHTML = `
+      <div class="bar-name">${LABEL_MEDIO[v.medio]}</div>
+      <div class="bar-track">
+        <div class="bar-fill" data-w="${widthPct.toFixed(1)}" style="width:0; background:${COLOR_MEDIO[v.medio]};" data-tip="${LABEL_MEDIO[v.medio]}: ${fmtCOP(v.valor)} (${v.ventas} ventas, ${pct}%)">
+          ${labelHTML}
+        </div>
+      </div>
+      <div class="bar-value">${pct}%</div>
+    `;
+    el.appendChild(row);
+  });
+  el.querySelectorAll('.bar-fill').forEach(b=>{
+    b.addEventListener('mousemove', e=>showTip(e, b.dataset.tip));
+    b.addEventListener('mouseleave', hideTip);
+  });
+  const legend = document.createElement('div');
+  legend.className = 'legend';
+  ventasMedio.forEach(v=>{
+    legend.innerHTML += `<span class="legend-item"><span class="swatch" style="background:${COLOR_MEDIO[v.medio]}"></span>${LABEL_MEDIO[v.medio]}</span>`;
+  });
+  el.appendChild(legend);
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{
+      el.querySelectorAll('.bar-fill').forEach(b=>{ b.style.width = b.dataset.w + '%'; });
+    }, 60);
+  });
+})();
+
+// table medio
+(function(){
+  const tbody = document.getElementById('table-medio');
+  ventasMedio.slice().sort((a,b)=>b.valor-a.valor).forEach(v=>{
+    const pct = (v.valor/totalVentas*100).toFixed(1);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="swatch" style="background:${COLOR_MEDIO[v.medio]}; margin-right:6px;"></span>${LABEL_MEDIO[v.medio]}</td>
+      <td class="num">${v.ventas}</td>
+      <td class="num">${fmtCOP(v.valor)}</td>
+      <td class="num">${pct}%</td>
+    `;
+    tbody.appendChild(tr);
+  });
+  const trTotal = document.createElement('tr');
+  trTotal.style.fontWeight = '700';
+  trTotal.innerHTML = `<td>Total</td><td class="num">${ventasMedio.reduce((a,b)=>a+b.ventas,0)}</td><td class="num">${fmtCOP(totalVentas)}</td><td class="num">100%</td>`;
+  tbody.appendChild(trTotal);
+})();
+
+// --- Donuts: ventas por medio y ejecutivo ---
+(function(){
+  const grid = document.getElementById('donut-grid');
+  const byMedio = {};
+  ventasMedioExec.forEach(v=>{ (byMedio[v.medio] = byMedio[v.medio]||[]).push(v); });
+
+  const R = 70, STROKE = 26, C = 2*Math.PI*R;
+  const GAP = 3; // px gap between segments on the circumference
+
+  ['FRANJA','PAGINA WEB','WHATSAPP'].forEach(medio=>{
+    const rows = (byMedio[medio]||[]).slice().sort((a,b)=>b.valor-a.valor);
+    const medioTotal = rows.reduce((a,b)=>a+b.valor,0);
+    const ramp = RAMP_MEDIO[medio];
+
+    let segsSVG = '';
+    let offset = 0;
+    rows.forEach((v,i)=>{
+      const frac = v.valor / medioTotal;
+      const segLen = Math.max(frac*C - GAP, 1);
+      const color = ramp[i % ramp.length];
+      segsSVG += `<circle class="donut-seg" data-idx="${i}" cx="86" cy="86" r="${R}" fill="none" stroke="${color}"
+        stroke-width="${STROKE}" stroke-dasharray="${segLen} ${C-segLen}" stroke-dashoffset="${-offset}"
+        data-tip="${v.ejecutivo}: ${fmtCOP(v.valor)} (${(frac*100).toFixed(1)}% de ${LABEL_MEDIO[medio]})"/>`;
+      offset += frac*C;
+    });
+
+    const defaultCenter = `<div class="val">${fmtCOPCompact(medioTotal)}</div>
+      <div class="sub">${LABEL_MEDIO[medio]} · ${(medioTotal/totalVentas*100).toFixed(1)}% del total</div>`;
+
+    const card = document.createElement('div');
+    card.className = 'donut-card';
+    card.innerHTML = `
+      <div class="donut-wrap">
+        <svg viewBox="0 0 172 172">${segsSVG}</svg>
+        <div class="donut-center">${defaultCenter}</div>
+      </div>
+      <div class="donut-legend">
+        ${rows.map((v,i)=>`
+          <div class="donut-legend-item" data-idx="${i}">
+            <span class="swatch" style="background:${ramp[i % ramp.length]}"></span>
+            <span class="name">${v.ejecutivo}</span>
+            <span class="pct">${(v.valor/medioTotal*100).toFixed(0)}%</span>
+            <span class="valor">${fmtCOPCompact(v.valor)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    grid.appendChild(card);
+
+    // --- interacción: hover/touch en el segmento o en la leyenda muestra el valor en $ al centro ---
+    const wrap = card.querySelector('.donut-wrap');
+    const center = card.querySelector('.donut-center');
+    const segs = [...card.querySelectorAll('.donut-seg')];
+    const legendItems = [...card.querySelectorAll('.donut-legend-item')];
+
+    function highlight(idx){
+      const v = rows[idx];
+      const color = ramp[idx % ramp.length];
+      wrap.classList.add('hovering');
+      segs.forEach(s => s.classList.toggle('active', +s.dataset.idx === idx));
+      legendItems.forEach(li => li.classList.toggle('active', +li.dataset.idx === idx));
+      center.innerHTML = `<div class="val" style="color:${color}">${fmtCOPCompact(v.valor)}</div>
+        <div class="sub exec-name">${v.ejecutivo}</div>
+        <div class="sub">${(v.valor/medioTotal*100).toFixed(1)}% de ${LABEL_MEDIO[medio]}</div>`;
+    }
+    function clearHighlight(){
+      wrap.classList.remove('hovering');
+      segs.forEach(s => s.classList.remove('active'));
+      legendItems.forEach(li => li.classList.remove('active'));
+      center.innerHTML = defaultCenter;
+    }
+
+    segs.forEach(seg=>{
+      const idx = +seg.dataset.idx;
+      seg.addEventListener('pointerenter', ()=>highlight(idx));
+      seg.addEventListener('pointerleave', clearHighlight);
+      seg.addEventListener('mousemove', e=>showTip(e, seg.dataset.tip));
+      seg.addEventListener('mouseleave', hideTip);
+      seg.addEventListener('click', ()=>highlight(idx));
+    });
+    legendItems.forEach(li=>{
+      const idx = +li.dataset.idx;
+      li.addEventListener('pointerenter', ()=>highlight(idx));
+      li.addEventListener('pointerleave', clearHighlight);
+      li.addEventListener('click', ()=>highlight(idx));
+    });
+    wrap.addEventListener('pointerleave', clearHighlight);
+  });
+})();
+
+// table medio + ejecutivo (collapsed detail)
+(function(){
+  const tbody = document.getElementById('table-medio-exec');
+  const byMedio = {};
+  ventasMedioExec.forEach(v=>{ (byMedio[v.medio] = byMedio[v.medio]||[]).push(v); });
+  ['FRANJA','WHATSAPP','PAGINA WEB'].forEach(medio=>{
+    const rows = (byMedio[medio]||[]).sort((a,b)=>b.valor-a.valor);
+    const medioTotal = rows.reduce((a,b)=>a+b.valor,0);
+    rows.forEach((v,idx)=>{
+      const pct = (v.valor/medioTotal*100).toFixed(1);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${idx===0 ? `<span class="swatch" style="background:${COLOR_MEDIO[medio]}; margin-right:6px;"></span>${LABEL_MEDIO[medio]}` : ''}</td>
+        <td>${v.ejecutivo}</td>
+        <td class="num">${v.ventas}</td>
+        <td class="num">${fmtCOP(v.valor)}</td>
+        <td class="num">${pct}%</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  });
+})();
+</script>
+</body>
+</html>
